@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huma's Signature Salon | Luxury Editorial</title>
+    <!-- FontAwesome for Minimalist Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Sophisticated Serif and Sans-Serif Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CRITICAL: html2canvas Library for Gallery Downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        /* --- Luxury Editorial Design System --- */
+        :root {
+            --bg-pure: #111111;
+            --bg-card: #1a1a1a;
+            --bg-cream: #fbf9f4;
+            --accent-gold: #c5a880;
+            --accent-gold-dark: #a68b63;
+            --text-light: #f5f5f5;
+            --text-muted: #999999;
+            --border-line: rgba(255, 255, 255, 0.07);
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-pure);
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        section {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Minimalist Glass Navigation --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(17, 17, 17, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-line);
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.8rem;
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .brand-logo span {
+            color: var(--accent-gold);
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-cta {
+            border-bottom: 1px solid var(--accent-gold);
+            padding-bottom: 4px;
+            color: var(--accent-gold) !important;
+        }
+
+        /* --- Editorial Split Hero Section --- */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            padding-top: 4rem;
+            padding-bottom: 6rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            color: #ffffff;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 450px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            height: 600px;
+            border: 1px solid var(--border-line);
+            padding: 1rem;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: var(--transition);
+        }
+
+        .hero-image-wrapper:hover .hero-img {
+            filter: grayscale(0%);
+        }
+
+        /* --- Section Header Utility --- */
+        .section-title {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+        }
+
+        /* --- Magazine Grid Services --- */
+        .services-magazine {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+
+        .magazine-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-line);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .magazine-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+
+        .card-img-holder {
+            height: 280px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .card-img-holder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .magazine-card:hover .card-img-holder img {
+            transform: scale(1.05);
+        }
+
+        .card-caption {
+            padding: 2.5rem 2rem;
+        }
+
+        .card-caption h3 {
+            font-size: 1.6rem;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-caption p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+
+        /* --- Editorial Testimonials Section --- */
+        .editorial-reviews {
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .reviews-flex {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .review-editorial-node {
+            border-left: 1px solid var(--accent-gold);
+            padding-left: 2rem;
+        }
+
+        .quote-text {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            line-height: 1.4;
+            color: #f5f5f5;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .quote-author {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+        }
+
+        /* --- Luxury Booking Layout System --- */
+        .booking-split-panel {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .editorial-form {
+            background: #141414;
+            border: 1px solid var(--border-line);
+            padding: 3.5rem;
+        }
+
+        .form-row-node {
+            margin-bottom: 2rem;
+        }
+
+        .form-row-node label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .clean-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-line);
+            color: #ffffff;
+            padding: 0.75rem 0;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .clean-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        select.clean-input {
+            cursor: pointer;
+            color: #ffffff;
+        }
+
+        select.clean-input option {
+            background-color: var(--bg-pure);
+            color: #ffffff;
+        }
+
+        .dual-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .luxury-button {
+            width: 100%;
+            background-color: var(--accent-gold);
+            color: var(--bg-pure);
+            border: none;
+            padding: 1.2rem;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .luxury-button:hover {
+            background-color: var(--accent-gold-dark);
+            color: #ffffff;
+        }
+
+        .side-editorial-img {
+            height: 550px;
+            border: 1px solid var(--border-line);
+            padding: 1rem;
+        }
+
+        .side-editorial-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Elite Printable Voucher Slip --- */
+        .voucher-wrapper {
+            display: none;
+            grid-column: span 2;
+            animation: fadeInCard 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes fadeInCard {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Yeh wo container hai jiski image banegi */
+        .luxury-voucher-capture {
+            background-color: var(--bg-cream);
+            color: #111111;
+            max-width: 550px;
+            margin: 3rem auto 0 auto;
+            padding: 3.5rem;
+            border: 1px solid #e2dfd5;
+        }
+
+        .voucher-header {
+            text-align: center;
+            border-bottom: 1px solid #e2dfd5;
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .voucher-header h3 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #111111;
+        }
+
+        .voucher-header p {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #777;
+            margin-top: 0.5rem;
+        }
+
+        .voucher-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .v-line {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #e2dfd5;
+            padding-bottom: 0.5rem;
+        }
+
+        .v-lbl {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #666;
+        }
+
+        .v-val {
+            font-weight: 500;
+            font-family: var(--font-sans);
+            color: #111111;
+        }
+
+        .voucher-status-stamp {
+            border: 1px solid var(--accent-gold-dark);
+            color: var(--accent-gold-dark);
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-top: 2rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Button is div se alag hai taake image mien button khud na aaye */
+        .btn-voucher-print {
+            background-color: #111111;
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            max-width: 550px;
+            margin: 1rem auto 0 auto;
+            display: block;
+            padding: 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-voucher-print:hover {
+            background-color: #333;
+        }
+
+        /* --- Sophisticated Footer --- */
+        footer {
+            border-top: 1px solid var(--border-line);
+            padding: 3rem 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Adaptive Framework Breakpoints --- */
+        @media (max-width: 900px) {
+            .hero-split, .services-magazine, .reviews-flex, .booking-split-panel {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .hero-image-wrapper, .side-editorial-img { height: 400px; }
+            .hero-content h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .voucher-wrapper { grid-column: span 1; }
+        }
+
+        @media (max-width: 500px) {
+            .dual-columns { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimalism Navigation Shield -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">Huma's <span>Signature</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#editorial-services">Services</a></li>
+                <li><a href="#curated-reviews">Reviews</a></li>
+                <li><a href="#reserve" class="nav-cta">Reserve Slot</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Framework Split -->
+    <div id="home">
+        <section class="hero-split">
+            <div class="hero-content">
+                <p>The Art of Absolute Elegance</p>
+                <h1>Redefining Hair & Esthetics.</h1>
+                <p>Step away from the noise. Experience premium, bespoke beauty care tailored exclusively to your unique identity in Garden East, Karachi.</p>
+                <a href="#reserve" class="luxury-button" style="text-decoration: none; display: inline-block; text-align: center; max-width: 220px;">Book Session</a>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" alt="Premium Salon Ambience" class="hero-img">
+            </div>
+        </section>
+    </div>
+
+    <!-- Editorial Services Section -->
+    <div id="editorial-services">
+        <section>
+            <div class="section-title">
+                <p>Bespoke Treatments</p>
+                <h2>The Curated Menu</h2>
+            </div>
+
+            <div class="services-magazine">
+                <div class="magazine-card">
+                    <div class="card-img-holder">
+                        <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=600&q=80" alt="Editorial Haircut Treatment">
+                    </div>
+                    <div class="card-caption">
+                        <h3>Sculpted Cuts</h3>
+                        <p>Signature structural haircuts, advanced global color rendering, and therapeutic global care.</p>
+                    </div>
+                </div>
+
+                <div class="magazine-card">
+                    <div class="card-img-holder">
+                        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80" alt="Premium Aesthetic Facial Care">
+                    </div>
+                    <div class="card-caption">
+                        <h3>Dermal Facials</h3>
+                        <p>Elite whitening formulas and deep restoration facials designed for modern cellular radiance.</p>
+                    </div>
+                </div>
+
+                <div class="magazine-card">
+                    <div class="card-img-holder">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Keratin Smooth Hair Care Treatment">
+                    </div>
+                    <div class="card-caption">
+                        <h3>Keratin Smooth</h3>
+                        <p>Advanced high-grade structural protein realignment for fluidic gloss and permanent smoothness.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Editorial Testimonials Showcase Section -->
+    <div id="curated-reviews" class="editorial-reviews">
+        <section>
+            <div class="section-title">
+                <p>Verified Maps Retrospectives</p>
+                <h2>The Client Journals</h2>
+            </div>
+
+            <div class="reviews-flex">
+                <div class="review-editorial-node">
+                    <p class="quote-text">"Saima did my keratin, protein, haircut, and hair dye, all of it turned out amazing. Every single service I've experienced here has been genuinely remarkable."</p>
+                    <p class="quote-author">— K Raaz / Karachi</p>
+                </div>
+
+                <div class="review-editorial-node">
+                    <p class="quote-text">"The staff is exceptionally cooperative, handling sessions with supreme patience and care. The absolute standard for premium beauty protocols."</p>
+                    <p class="quote-author">— Asma N. / Guest Review</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Reservation Grid Dashboard Interface -->
+    <div id="reserve">
+        <section>
+            <div class="section-title">
+                <p>Online Priority Seating</p>
+                <h2>Secure Invitation</h2>
+            </div>
+
+            <div class="booking-split-panel">
+                <div class="editorial-form">
+                    <form id="editorialBookingEngine">
+                        
+                        <div class="form-row-node">
+                            <label for="fName">Your Signature Name</label>
+                            <input type="text" id="fName" class="clean-input" placeholder="e.g., Marium Ali" required>
+                        </div>
+
+                        <div class="form-row-node">
+                            <label for="fPhone">WhatsApp Contact Registry</label>
+                            <input type="tel" id="fPhone" class="clean-input" placeholder="e.g., 03212767089" required>
+                        </div>
+
+                        <div class="form-row-node">
+                            <label for="fService">Curated Experience</label>
+                            <select id="fService" class="clean-input" required>
+                                <option value="" disabled selected>Select from our menu...</option>
+                                <option value="Signature Haircut & Styling">Signature Haircut & Design</option>
+                                <option value="Premium Whitening Facial">Dermal Whitening Facial</option>
+                                <option value="Structural Keratin Therapy">Structural Keratin Therapy</option>
+                                <option value="Sleek Hygienic Waxing">Bespoke Clean Waxing Care</option>
+                            </select>
+                        </div>
+
+                        <div class="dual-columns">
+                            <div class="form-row-node">
+                                <label for="fDate">Preferred Date</label>
+                                <input type="date" id="fDate" class="clean-input" required>
+                            </div>
+                            <div class="form-row-node">
+                                <label for="fTime">Time Slot</label>
+                                <input type="time" id="fTime" class="clean-input" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="luxury-button">Request Session Access</button>
+                    </form>
+                </div>
+
+                <div class="side-editorial-img">
+                    <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=800&q=80" alt="Luxury Salon Interior">
+                </div>
+
+                <!-- Live Generated Premium Voucher Invoice Slip Layout -->
+                <div class="voucher-wrapper" id="voucherWrapper">
+                    <!-- Target element for screenshot capture -->
+                    <div class="luxury-voucher-capture" id="voucherCaptureTarget">
+                        <div class="voucher-header">
+                            <h3>HUMA'S SIGNATURE</h3>
+                            <p>Private Session Voucher</p>
+                        </div>
+                        
+                        <div class="voucher-details">
+                            <div class="v-line"><span class="v-lbl">Allocation Token:</span><span class="v-val" id="vToken">#HMS-0000</span></div>
+                            <div class="v-line"><span class="v-lbl">Patron Identity:</span><span class="v-val" id="vName">---</span></div>
+                            <div class="v-line"><span class="v-lbl">Registry Number:</span><span class="v-val" id="vPhone">---</span></div>
+                            <div class="v-line"><span class="v-lbl">Curated Service:</span><span class="v-val" id="vService" style="color: var(--accent-gold-dark);">---</span></div>
+                            <div class="v-line"><span class="v-lbl">Scheduled Date:</span><span class="v-val" id="vDate">---</span></div>
+                            <div class="v-line"><span class="v-lbl">Arrival Window:</span><span class="v-val" id="vTime">---</span></div>
+                        </div>
+
+                        <div class="voucher-status-stamp">Private Booking Guaranteed</div>
+                    </div>
+                    <!-- Download Trigger Button outside the image area -->
+                    <button class="btn-voucher-print" id="btnDownloadVoucher"><i class="fa-solid fa-download"></i> Save Slip to Gallery</button>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- Minimalist Clean Footer Line -->
+    <footer>
+        <p>&copy; 2026 Huma's Signature Salon. Created for editorial presentation.</p>
+    </footer>
+
+    <!-- JavaScript Automation Logic Engine -->
+    <script>
+        const formEngine = document.getElementById('editorialBookingEngine');
+        const voucherWrapper = document.getElementById('voucherWrapper');
+        const btnDownloadVoucher = document.getElementById('btnDownloadVoucher');
+
+        formEngine.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('fName').value;
+            const phone = document.getElementById('fPhone').value;
+            const service = document.getElementById('fService').value;
+            const date = document.getElementById('fDate').value;
+            const time = document.getElementById('fTime').value;
+
+            const dynamicToken = 'HMS-' + Math.floor(2000 + Math.random() * 7999);
+
+            document.getElementById('vToken').textContent = `#${dynamicToken}`;
+            document.getElementById('vName').textContent = name;
+            document.getElementById('vPhone').textContent = phone;
+            document.getElementById('vService').textContent = service;
+            document.getElementById('vDate').textContent = date;
+            document.getElementById('vTime').textContent = time;
+
+            voucherWrapper.style.display = 'block';
+            voucherWrapper.scrollIntoView({ behavior: 'smooth' });
+
+            // WhatsApp Redirection
+            const operationalPhone = "923212767089";
+            const computedMessage = 
+                `*LUXURY SESSION RESERVATION - HUMA'S SIGNATURE*%0A%0A` +
+                `*Voucher Token:* %23${dynamicToken}%0A` +
+                `*Patron Name:* ${encodeURIComponent(name)}%0A` +
+                `*Contact Registry:* ${encodeURIComponent(phone)}%0A` +
+                `*Selected Experience:* ${encodeURIComponent(service)}%0A` +
+                `*Date:* ${encodeURIComponent(date)}%0A` +
+                `*Arrival Slot:* ${encodeURIComponent(time)}`;
+
+            setTimeout(() => {
+                window.open(`https://api.whatsapp.com/send?phone=${operationalPhone}&text=${computedMessage}`, '_blank');
+            }, 1200);
+        });
+
+        // NEW: High-End Gallery Image Downloader Logic
+        btnDownloadVoucher.addEventListener('click', () => {
+            const target = document.getElementById('voucherCaptureTarget');
+            
+            // html2canvas options for super crisp rendering
+            html2canvas(target, {
+                scale: 2, // Image quality double hojayegi (HD look)
+                backgroundColor: '#fbf9f4', // Pure cream background set kiye bina save hoga
+                useCORS: true
+            }).then(canvas => {
+                // Canvas ko base64 image URL mien convert kiya
+                const imageURl = canvas.toDataURL('image/png');
+                
+                // Virtual hidden anchor link build kar ke click karwayenge download ke liye
+                const createLink = document.createElement('a');
+                createLink.href = imageURl;
+                createLink.download = `Booking-Slip-${document.getElementById('vToken').textContent}.png`;
+                
+                document.body.appendChild(createLink);
+                createLink.click();
+                document.body.removeChild(createLink);
+            });
+        });
+    </script>
+</body>
+</html>
